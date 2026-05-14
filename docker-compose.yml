@@ -1,0 +1,28 @@
+services:
+  opencart:
+    build: .
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    environment:
+      - OPENCART_DB_HOST=db
+      - OPENCART_DB_NAME=opencart
+      - OPENCART_DB_USER=opencart
+      - OPENCART_DB_PASSWORD=secret
+    volumes:
+      - opencart_storage:/var/www/html/system/storage
+
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: rootsecret
+      MYSQL_DATABASE: opencart
+      MYSQL_USER: opencart
+      MYSQL_PASSWORD: secret
+    volumes:
+      - db_data:/var/lib/mysql
+
+volumes:
+  opencart_storage:
+  db_data:
